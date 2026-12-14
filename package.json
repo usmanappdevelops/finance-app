@@ -1,0 +1,9 @@
+{
+  "name": "finance-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "dependencies": {
+    "commander": "^12.1.0"
+  }
+}
