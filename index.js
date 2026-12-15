@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { addExpense, updateExpense } from './expenseManager.js';
+import { addExpense, updateExpense, deleteExpense, listExpenses } from './expenseManager.js';
 
 
 const program = new Command();
@@ -30,6 +30,24 @@ program
   .option('-a, --amount <number>', 'New amount')
   .action((options) => {
     updateExpense(options.id, options.description, options.amount);
+  });
+
+  // Delete an expense
+
+program
+  .command('delete')
+  .description('Delete an existing expense')
+  .requiredOption('--id <number>', 'ID of the expense to delete')
+  .action((options) => {
+    deleteExpense(options.id);
+  });
+
+  // List all expenses
+  program
+  .command('list')
+  .description('View all saved expenses')
+  .action(() => {
+    listExpenses();
   });
 
 program.parse(process.argv);

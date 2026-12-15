@@ -34,7 +34,7 @@ export function addExpense(description, amount) {
   console.log(`Expense added successfully (ID: ${newId})`);
 }
 
-// Point 2: Update an expense
+// Update an expense
 export function updateExpense(id, description, amount) {
   const parsedId = Number(id);
 
@@ -80,4 +80,51 @@ export function updateExpense(id, description, amount) {
 
   saveExpenses(expenses);
   console.log(`Expense updated successfully (ID: ${parsedId})`);
+}
+
+
+// Delete an expense
+export function deleteExpense(id) {
+  const parsedId = Number(id);
+
+  if (isNaN(parsedId) || parsedId <= 0) {
+    console.error('Error: Please provide a valid expense ID.');
+    return;
+  }
+
+  const expenses = loadExpenses();
+  const index = expenses.findIndex((item) => item.id === parsedId);
+
+  if (index === -1) {
+    console.error(`Error: Expense with ID ${parsedId} not found.`);
+    return;
+  }
+
+  expenses.splice(index, 1);
+  saveExpenses(expenses);
+
+  console.log(`Expense deleted successfully (ID: ${parsedId})`);
+}
+
+
+// View all expenses
+export function listExpenses() {
+  const expenses = loadExpenses();
+
+  if (expenses.length === 0) {
+    console.log('No expenses found.');
+    return;
+  }
+
+  console.log(
+    `${'ID'.padEnd(5)} ${'Date'.padEnd(12)} ${'Description'.padEnd(25)} Amount`
+  );
+  console.log('-'.repeat(55));
+
+  expenses.forEach((expense) => {
+    const id = String(expense.id).padEnd(5);
+    const date = expense.date.padEnd(12);
+    const description = expense.description.padEnd(25);
+    console.log(`${id} ${date} ${description} $${expense.amount}`);
+  });
 }
