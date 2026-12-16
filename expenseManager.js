@@ -128,3 +128,12 @@ export function listExpenses() {
     console.log(`${id} ${date} ${description} $${expense.amount}`);
   });
 }
+
+
+// View total summary of all expenses
+export function summarizeExpenses() {
+  const expenses = loadExpenses();
+  const total = expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
+
+  console.log(`Total expenses: $${total}`);
+}

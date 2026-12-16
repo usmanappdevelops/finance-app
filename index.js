@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { addExpense, updateExpense, deleteExpense, listExpenses } from './expenseManager.js';
+import { addExpense, updateExpense, deleteExpense, listExpenses,  summarizeExpenses } from './expenseManager.js';
 
 
 const program = new Command();
@@ -48,6 +48,14 @@ program
   .description('View all saved expenses')
   .action(() => {
     listExpenses();
+  });
+
+  // View total summary of all expenses
+  program
+  .command('summary')
+  .description('View total summary of all expenses')
+  .action(() => {
+    summarizeExpenses();
   });
 
 program.parse(process.argv);
