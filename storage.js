@@ -34,3 +34,54 @@ export function saveExpenses(expenses) {
   ensureFileExists();
   fs.writeFileSync(EXPENSES_FILE, JSON.stringify(expenses, null, 2));
 }
+
+
+//  Separate file for monthly budgets
+const budgetsFile = path.join(process.cwd(), 'data', 'budgets.json');
+
+// Read saved monthly budgets
+export function loadBudgets() {
+  const dir = path.dirname(budgetsFile);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
+  if (!fs.existsSync(budgetsFile)) {
+    return {};
+  }
+
+  const raw = fs.readFileSync(budgetsFile, 'utf-8');
+  if (!raw.trim()) {
+    return {};
+  }
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+}
+
+// Save monthly budgets to budgets.json
+export function saveBudgets(budgets) {
+  const dir = path.dirname(budgetsFile);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
+  fs.writeFileSync(budgetsFile, JSON.stringify(budgets, null, 2), 'utf-8');
+}
+
+
+// Save exported CSV file inside the project folder
+export function saveCsvFile(fileName, content) {
+  const filePath = path.resolve(process.cwd(), fileName);
+  const dir = path.dirname(filePath);
+
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
+  fs.writeFileSync(filePath, content, 'utf-8');
+  return filePath;
+}
